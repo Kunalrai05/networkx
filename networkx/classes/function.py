@@ -1117,14 +1117,16 @@ def non_edges(graph):
                 yield (u, v)
 
 
-@not_implemented_for("directed")
 def common_neighbors(G, u, v):
     """Returns the common neighbors of two nodes in a graph.
+
+    For directed graphs, this returns the common out-neighbors (successors)
+    of ``u`` and ``v``.
 
     Parameters
     ----------
     G : graph
-        A NetworkX undirected graph.
+        A NetworkX graph.
 
     u, v : nodes
         Nodes in the graph.

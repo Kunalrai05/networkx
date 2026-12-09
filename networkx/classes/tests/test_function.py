@@ -458,10 +458,10 @@ class TestCommonNeighbors:
         self.test(G, 1, 2, [0])
 
     def test_digraph(self):
-        with pytest.raises(nx.NetworkXNotImplemented):
-            G = nx.DiGraph()
-            G.add_edges_from([(0, 1), (1, 2)])
-            self.func(G, 0, 2)
+        G = nx.DiGraph()
+        G.add_edges_from([(0, 1), (1, 2), (0, 2), (3, 1), (3, 2)])
+        self.test(G, 0, 3, [1, 2])
+        self.test(G, 1, 2, [])
 
     def test_nonexistent_nodes(self):
         G = nx.complete_graph(5)
